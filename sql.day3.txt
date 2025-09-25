@@ -1,0 +1,64 @@
+-- Create a new table with same structure but a different name
+CREATE TABLE student3 (
+    name VARCHAR(10),
+    age INT DEFAULT 18,
+    dateofbirth DATE,
+    id VARCHAR(10),
+    location VARCHAR(20),
+    departmentname VARCHAR(20),
+    gender VARCHAR(10),
+    collegecode VARCHAR(20)
+);
+
+-- Insert NEW sample data
+INSERT INTO student3 (name, age, dateofbirth, id, location, departmentname, gender, collegecode)
+VALUES
+('Meena', 19, '2006-02-14', 'S201', 'mumbai', 'ece', 'female', 'C101'),
+('Arjun', 24, '2000-10-08', 'S202', 'chennai', 'cse', 'male', 'C102'),
+('Priya', 21, '2003-05-25', 'S203', 'pune', 'aiml', 'female', 'C103'),
+('Rohan', 26, '1999-12-11', 'S204', 'delhi', 'mech', 'male', 'C104'),
+('Sneha', 22, '2002-07-19', 'S205', 'hyderabad', 'cse', 'female', 'C105'),
+('Vikram', 20, NULL, 'S206', 'kolkata', 'civil', 'male', 'C106');
+
+-- Queries with the new data
+SELECT * FROM student3;
+
+-- 1. Find a specific name
+SELECT * FROM student3 WHERE name='Arjun';
+
+-- 2. Age greater than 22 and exact name match
+SELECT * FROM student3 WHERE age>22 AND name LIKE 'Rohan';
+
+-- 3. Age > 21 OR date of birth after 2002-01-01, ascending order by age
+SELECT * FROM student3
+WHERE age > 21 OR dateofbirth > '2002-01-01'
+ORDER BY age ASC;
+
+-- 4. Date of birth between a range
+SELECT * FROM student3
+WHERE dateofbirth BETWEEN '2000-01-01' AND '2005-12-31';
+
+-- 5. ID search
+SELECT * FROM student3 WHERE id='S201';
+
+-- 6. Names starting with 'S'
+SELECT * FROM student3 WHERE name LIKE 'S%';
+
+-- 7. Match multiple conditions
+SELECT * FROM student3
+WHERE name='Rohan' AND id='S204' AND age>22;
+
+-- 8. People in Hyderabad sorted by age ascending
+SELECT * FROM student3
+WHERE location='hyderabad'
+ORDER BY age ASC;
+
+-- 9. Male students from CSE older than 20
+SELECT * FROM student3
+WHERE departmentname='cse' AND gender='male' AND age>20;
+
+-- 10. Locations containing letter 'a', show only first 3 results ordered by age
+SELECT * FROM student3
+WHERE location LIKE '%a%'
+ORDER BY age ASC
+LIMIT 3;
